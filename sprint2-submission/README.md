@@ -5,7 +5,7 @@
 | **Student name** | Varshan Ramasamy Kannan |
 | **USN** | AU24UG040 |
 | **Project** | MediCare – Healthcare Appointment Manager (MERN) |
-| **GitHub repository** | https://github.com/Varshan-Kannan/REPO-NAME |
+| **GitHub repository** | https://github.com/Varshan-Kannan/medicare-sprint2 |
 
 | Artifact | Folder | Contents |
 |---|---|---|
