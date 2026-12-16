@@ -1,0 +1,9 @@
+high    s3_account_level_public_access_blocks                   account
+low     s3_bucket_cross_region_replication                      medicare-cspm-lab-ACCOUNT-ID
+low     s3_bucket_event_notifications_enabled                   medicare-cspm-lab-ACCOUNT-ID
+medium  s3_bucket_kms_encryption                                medicare-cspm-lab-ACCOUNT-ID
+low     s3_bucket_lifecycle_enabled                             medicare-cspm-lab-ACCOUNT-ID
+medium  s3_bucket_no_mfa_delete                                 medicare-cspm-lab-ACCOUNT-ID
+low     s3_bucket_object_lock                                   medicare-cspm-lab-ACCOUNT-ID
+medium  s3_bucket_secure_transport_policy                       medicare-cspm-lab-ACCOUNT-ID
+medium  s3_bucket_server_access_logging_enabled                 medicare-cspm-lab-ACCOUNT-ID

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <!-- Required meta tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <style>
+        .read-more {color: #00f;}
+
+        .bg-success-custom {background-color: #98dea7 !important;}
+
+        .bg-danger {background-color: #f28484 !important;}
+    </style>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous" />
+    <!-- https://datatables.net/download/index with jQuery, DataTables, Buttons, SearchPanes, and Select //-->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/v/dt/jqc-1.12.4/dt-1.10.25/b-1.7.1/sp-1.4.0/sl-1.3.3/datatables.min.css" />
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+        integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+    <style>
+        .show-read-more .more-text {display: none;}
+
+        .dataTable {font-size: 14px;}
+
+        .container-fluid {font-size: 14px;}
+
+        .float-left { float: left !important; max-width: 100%; }
+        @media print { .prowler-cloud-cta { display: none !important; } }
+    </style>
+    <title>Prowler - The Handy Cloud Security Tool</title>
+    </head>
+    <body>
+    <div class="container-fluid">
+        <div class="row mt-3">
+        <div class="col-md-4">
+            <a href="https://github.com/prowler-cloud/prowler/"><img class="float-left card-img-left mt-4 mr-4 ml-4"
+                        src=https://raw.githubusercontent.com/prowler-cloud/prowler/dc7d2d5aeb92fdf12e8604f42ef6472cd3e8e889/docs/img/prowler-logo-black.png
+                        alt="prowler-logo"
+                        style="width: 15rem; height:auto;"/></a>
+            <div class="card">
+            <div class="card-header">
+                Report Information
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                <div class="row">
+                    <div class="col-md-auto">
+                    <b>Version:</b> 5.55.0
+                    </div>
+                </div>
+                </li>
+                <li class="list-group-item">
+                <b>Parameters used:</b> aws --services ec2 --region us-east-1 --output-directory /home/prowler/output --output-formats csv html
+                </li>
+                <li class="list-group-item">
+                <b>Date:</b> 2026-12-16T17:36:34.438233
+                </li>
+            </ul>
+            </div>
+        </div>
+                <div class="col-md-2">
+                    <div class="card">
+                        <div class="card-header">
+                            AWS Assessment Summary
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <b>AWS Account:</b> 578631215514
+                            </li>
+                            <li class="list-group-item">
+                                <b>AWS-CLI Profile:</b> default
+                            </li>
+                            <li class="list-group-item">
+                                <b>Audited Regions:</b> us-east-1
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        AWS Credentials
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <b>User Id:</b> AROAYNOI3VGNLTA25C7JC:varshanramasamy.k@atriauniversity.edu.in
+                            </li>
+                            <li class="list-group-item">
+                                <b>Caller Identity ARN:</b> arn:aws:sts::578631215514:assumed-role/AWSReservedSSO_ProwlerAudit_ef5ee9a6be6f2c91/varshanramasamy.k@atriauniversity.edu.in
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            <div class="col-md-2">
+            <div class="card">
+                <div class="card-header">
+                    Assessment Overview
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <b>Total Findings:</b> 9
+                    </li>
+                    <li class="list-group-item">
+                        <b>Passed:</b> 5
+                    </li>
+                    <li class="list-group-item">
+                        <b>Passed (Muted):</b> 0
+                    </li>
+                    <li class="list-group-item">
+                        <b>Failed:</b> 4
+                    </li>
+                    <li class="list-group-item">
+                        <b>Failed (Muted):</b> 0
+                    </li>
+                    <li class="list-group-item">
+                        <b>Total Resources:</b> 4
+                    </li>
+                </ul>
+            </div>
+        </div>
+        </div>
+        <div class="row mt-3 prowler-cloud-cta" role="complementary" aria-labelledby="prowler-cloud-cta-title">
+        <div class="col-md-12">
+            <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" id="prowler-cloud-cta-title">Keep scanning locally. Bring your findings to Prowler Cloud.</h5>
+                <p class="card-text">Import your accompanying OCSF report to explore managed security workflows. <a href="https://docs.prowler.com/user-guide/tutorials/prowler-import-findings" target="_blank" rel="noopener noreferrer">How to import findings</a></p>
+                <a class="btn btn-primary" href="https://cloud.prowler.com/sign-up?utm_source=prowler-html-report&utm_medium=oss&utm_campaign=report-handoff" target="_blank" rel="noopener noreferrer">Explore Prowler Cloud</a>
+                <a class="btn btn-link" href="https://prowler.com/pricing" target="_blank" rel="noopener noreferrer">Compare editions</a>
+                <p class="card-text text-muted mt-2 mb-0"><small>Nothing is uploaded automatically.</small></p>
+            </div>
+            </div>
+        </div>
+        </div>
+        </div>
+        <div class="row-mt-3">
+        <div class="col-md-12">
+            <table class="table compact stripe row-border ordering" id="findingsTable" data-order='[[ 5, "asc" ]]' data-page-length='100'>
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">Status</th>
+                    <th scope="col">Severity</th>
+                    <th scope="col">Service Name</th>
+                    <th scope="col">Region</th>
+                    <th style="width:20%" scope="col">Check ID</th>
+                    <th style="width:20%" scope="col">Check Title</th>
+                    <th scope="col">Resource ID</th>
+                    <th scope="col">Resource Tags</th>
+                    <th scope="col">Status Extended</th>
+                    <th scope="col">Risk</th>
+                    <th scope="col">Recommendation</th>
+                    <th scope="col">Compliance</th>
+                </tr>
+            </thead>
+            <tbody>
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_ami<wbr />_account<wbr />_block<wbr />_public<wbr />_access</td>
+                            <td>AMI block public access is enabled at the account level</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:account</td>
+                            <td></td>
+                            <td>AMI Block Public Access is enabled in us-east-1.</td>
+                            <td><p class="show-read-more">Without blocking public access, AMIs could be accidentally or maliciously shared publicly, exposing baked-in secrets, source code, and infrastructure details to unauthorized actors.</p></td>
+                            <td><p class="show-read-more">Enable AMI block public access (<code>block-new-sharing</code>) in every active Region. Apply guardrails (SCPs) to prevent it from being disabled, and review any AMIs that are currently shared publicly.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_ami_account_block_public_access"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more"></p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>high</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_networkacl<wbr />_allow<wbr />_ingress<wbr />_any<wbr />_port</td>
+                            <td>Network ACL does not allow ingress from 0.0.0.0/0 to any port</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2</td>
+                            <td></td>
+                            <td>Network ACL acl-0b3e66d68d6fbb7d2 has every port open to the Internet.</td>
+                            <td><p class="show-read-more">Allowing Internet-wide ingress at the subnet layer enables broad port scanning and unsolicited connections. Attackers can probe and exploit exposed services, risking data disclosure and tampering (confidentiality, integrity) and causing outages via floods or brute-force (availability). Any security group lapse then lacks a compensating control.</p></td>
+                            <td><p class="show-read-more">Adopt a <strong>deny-by-default</strong> NACL posture: block <code>0.0.0.0/0</code> and allow only required ports from trusted CIDRs. Apply <strong>least privilege</strong> using security groups for fine-grained access, with NACLs as coarse stateless filters. Review and prune rules regularly, and employ <strong>defense in depth</strong> with monitoring and alerting.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_networkacl_allow_ingress_any_port"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;ProwlerThreatScore-1.0: 2.1.3
+
+&#x2022;CIS-2.0: 5.1
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR05
+
+&#x2022;CISA: your-data-2
+
+&#x2022;FedRAMP-Low-Revision-4: ac-17, cm-2, sc-7
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_312_e_1
+
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046
+
+&#x2022;NIST-800-171-Revision-2: 3_1_1, 3_1_2, 3_1_3, 3_1_14, 3_1_20, 3_4_1, 3_4_7, 3_13_1, 3_13_2, 3_13_5, 3_13_6
+
+&#x2022;NIST-800-53-Revision-5: ac_4_21, ac_17_b, ac_17_1, ac_17_4_a, ac_17_9, ac_17_10, cm_2_a, cm_2_2, cm_6_a, cm_7_b, cm_8_6, cm_9_b, sc_7_5, sc_7_7, sc_7_11, sc_7_12, sc_7_16, sc_7_21, sc_7_24_b, sc_7_25, sc_7_26, sc_7_27, sc_7_28, sc_7_a, sc_7_c
+
+&#x2022;C5-2025: PI-01.01AC
+
+&#x2022;FFIEC: d3-pc-am-b-10, d3-pc-im-b-1, d3-pc-im-b-2, d3-pc-im-b-6, d4-c-co-b-2
+
+&#x2022;CIS-3.0: 5.1
+
+&#x2022;SOC2: cc_6_6
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.6.1, 2.10.2
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_1_3, annex_i_5_1
+
+&#x2022;KISA-ISMS-P-2023: 2.6.1, 2.10.2
+
+&#x2022;CIS-6.0: 6.2
+
+&#x2022;CIS-5.0: 5.2
+
+&#x2022;CIS-1.4: 5.1
+
+&#x2022;SecNumCloud-3.2: 13.2
+
+&#x2022;CIS-7.0: 6.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;NIST-CSF-1.1: ae_1, ac_3, ac_5, pt_4
+
+&#x2022;CIS-1.5: 5.1
+
+&#x2022;GxP-21-CFR-Part-11: 11.10-d, 11.10-g, 11.10-k
+
+&#x2022;CIS-4.0.1: 5.2
+
+&#x2022;FedRamp-Moderate-Revision-4: ac-4, ac-17-1, ac-21-b, cm-2, sc-4, sc-7-3, sc-7
+
+&#x2022;NIST-800-53-Revision-4: ac_4, cm_2, sc_7_3, sc_7
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_networkacl<wbr />_allow<wbr />_ingress<wbr />_tcp<wbr />_port<wbr />_22</td>
+                            <td>Network ACL does not allow ingress from the Internet to TCP port 22 (SSH)</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2</td>
+                            <td></td>
+                            <td>Network ACL acl-0b3e66d68d6fbb7d2 has SSH port 22 open to the Internet.</td>
+                            <td><p class="show-read-more">An ACL allowing Internet-wide SSH erodes <strong>defense in depth</strong>. Systems reachable on <code>TCP 22</code> face <strong>brute-force</strong>, credential stuffing, reconnaissance, and SSH exploit attempts.<br />
+<br />
+Changes to routes or security groups can create direct exposure, enabling unauthorized access and <strong>lateral movement</strong>, undermining <strong>confidentiality</strong> and <strong>integrity</strong>.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> at the subnet layer:<br />
+- Do not allow <code>0.0.0.0/0</code> to <code>TCP 22</code><br />
+- Restrict SSH to trusted sources, or avoid direct SSH via <strong>Session Manager</strong> or a bastion behind <strong>VPN</strong><br />
+<br />
+Pair tight <strong>security groups</strong> with periodic rule reviews and change control to maintain <strong>defense in depth</strong>.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_networkacl_allow_ingress_tcp_port_22"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;ProwlerThreatScore-1.0: 2.1.3
+
+&#x2022;CIS-2.0: 5.1
+
+&#x2022;CCC-v2025.10: CCC.Core.CN01.AR02
+
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP02, SEC05-BP03
+
+&#x2022;MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046
+
+&#x2022;PCI-3.2.1: 1.2, 1.2.1, 1.2.1.a, 1.2.1.b, 1.2.1.c, 1.2.3, 1.2.3.b, 1.3, 1.3.2
+
+&#x2022;C5-2025: PI-01.01AC
+
+&#x2022;NIS2: 6.7.2.g
+
+&#x2022;AWS-Foundational-Security-Best-Practices: EC2.21
+
+&#x2022;CIS-3.0: 5.1
+
+&#x2022;SOC2: cc_6_6
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.6.1, 2.6.6, 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.6.1, 2.6.6, 2.10.2
+
+&#x2022;CIS-6.0: 6.2
+
+&#x2022;CIS-5.0: 5.2
+
+&#x2022;CIS-1.4: 5.1
+
+&#x2022;CIS-7.0: 6.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;CIS-1.5: 5.1
+
+&#x2022;CIS-4.0.1: 5.2
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_networkacl<wbr />_allow<wbr />_ingress<wbr />_tcp<wbr />_port<wbr />_3389</td>
+                            <td>Network ACL does not allow ingress from the Internet to TCP port 3389 (RDP)</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2</td>
+                            <td></td>
+                            <td>Network ACL acl-0b3e66d68d6fbb7d2 has Microsoft RDP port 3389 open to the Internet.</td>
+                            <td><p class="show-read-more">Internet-exposed <strong>RDP</strong> enables <strong>password spraying</strong>, brute force, and exploitation of RDP flaws to gain remote control. Allowing it at the subnet layer weakens <strong>defense in depth</strong>-a misconfigured security group or route can expose instances-leading to data exfiltration, privilege escalation, and ransomware, impacting confidentiality and integrity.</p></td>
+                            <td><p class="show-read-more">Enforce <strong>least privilege</strong>: do not allow <code>TCP 3389</code> from <code>0.0.0.0/0</code> in network ACLs.
+<ul>
+<li>Restrict RDP to specific admin IP ranges</li>
+<li>Prefer <strong>bastion hosts</strong> or <strong>Session Manager</strong> over direct RDP</li>
+<li>Use private subnets and layer controls for <strong>defense in depth</strong></li>
+</ul></p> <a class="read-more" href="https://hub.prowler.com/check/ec2_networkacl_allow_ingress_tcp_port_3389"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;ProwlerThreatScore-1.0: 2.1.3
+
+&#x2022;CIS-2.0: 5.1
+
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046
+
+&#x2022;PCI-3.2.1: 1.2, 1.2.1, 1.2.1.a, 1.2.1.b, 1.2.1.c, 1.2.3, 1.2.3.b, 1.3, 1.3.2
+
+&#x2022;PCI-4.0: 1.2.8.21, 1.3.1.24, 1.3.2.24, 1.4.2.22, 1.5.1.21, A1.1.3.21
+
+&#x2022;C5-2025: PI-01.01AC
+
+&#x2022;NIS2: 6.7.2.g
+
+&#x2022;AWS-Foundational-Security-Best-Practices: EC2.21
+
+&#x2022;CIS-3.0: 5.1
+
+&#x2022;SOC2: cc_6_6
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.6.1, 2.6.6, 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.6.1, 2.6.6, 2.10.2
+
+&#x2022;CIS-6.0: 6.2
+
+&#x2022;CIS-5.0: 5.2
+
+&#x2022;CIS-1.4: 5.1
+
+&#x2022;CIS-7.0: 6.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;CIS-1.5: 5.1
+
+&#x2022;CIS-4.0.1: 5.2
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_securitygroup<wbr />_from<wbr />_launch<wbr />_wizard</td>
+                            <td>Security group not created using the EC2 Launch Wizard</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56</td>
+                            <td></td>
+                            <td>Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) was not created using the EC2 Launch Wizard.</td>
+                            <td><p class="show-read-more">Wizard-generated groups often include <strong>overly permissive rules</strong> (e.g., <code>0.0.0.0/0</code> to admin ports), expanding exposure. Attackers can run <strong>port scans</strong> and <strong>brute-force</strong> to gain entry, then <strong>lateral movement</strong> and <strong>data exfiltration</strong>, impacting <strong>confidentiality</strong> and <strong>integrity</strong>; broad egress aids command-and-control.</p></td>
+                            <td><p class="show-read-more">Replace or harden these groups. Apply <strong>least privilege</strong>: restrict inbound to required sources, avoid public admin ports, and minimize egress. Use approved baseline security groups, enforce change control with IaC and guardrails, prefer private administration (bastion or Session Manager), and remove unused rules.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_securitygroup_from_launch_wizard"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.10.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;ENS-RD2022: mp.com.1.aws.sg.1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_securitygroup<wbr />_from<wbr />_launch<wbr />_wizard</td>
+                            <td>Security group not created using the EC2 Launch Wizard</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:security-group/sg-0d8b248939545d8d1</td>
+                            <td></td>
+                            <td>Security group default (sg-0d8b248939545d8d1) was not created using the EC2 Launch Wizard.</td>
+                            <td><p class="show-read-more">Wizard-generated groups often include <strong>overly permissive rules</strong> (e.g., <code>0.0.0.0/0</code> to admin ports), expanding exposure. Attackers can run <strong>port scans</strong> and <strong>brute-force</strong> to gain entry, then <strong>lateral movement</strong> and <strong>data exfiltration</strong>, impacting <strong>confidentiality</strong> and <strong>integrity</strong>; broad egress aids command-and-control.</p></td>
+                            <td><p class="show-read-more">Replace or harden these groups. Apply <strong>least privilege</strong>: restrict inbound to required sources, avoid public admin ports, and minimize egress. Use approved baseline security groups, enforce change control with IaC and guardrails, prefer private administration (bastion or Session Manager), and remove unused rules.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_securitygroup_from_launch_wizard"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.10.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;ENS-RD2022: mp.com.1.aws.sg.1
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>low</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_securitygroup<wbr />_not<wbr />_used</td>
+                            <td>Non-default EC2 security group is in use</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56</td>
+                            <td></td>
+                            <td>Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) it is not being used.</td>
+                            <td><p class="show-read-more">Orphaned security groups may later be attached with <strong>overly permissive rules</strong> without review, enabling unintended inbound or lateral access that compromises <strong>confidentiality</strong> and <strong>integrity</strong>. They also create <strong>configuration drift</strong>, increasing the chance of misapplied access controls.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and strong lifecycle management: delete or quarantine <strong>unused security groups</strong>, enforce ownership tags and retention policies, review regularly, and manage changes via IaC with approvals. Restrict who can attach groups and use guardrails to prevent reuse of stale or permissive groups.</p> <a class="read-more" href="https://hub.prowler.com/check/ec2_securitygroup_not_used"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;AWS-Foundational-Security-Best-Practices: EC2.22
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.10.2
+
+&#x2022;NIST-CSF-2.0: ac_5, ip_1
+
+&#x2022;KISA-ISMS-P-2023: 2.10.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;AWS-Foundational-Technical-Review: NETSEC-001
+
+&#x2022;ENS-RD2022: mp.com.1.aws.sg.3
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_securitygroup<wbr />_with<wbr />_many<wbr />_ingress<wbr />_egress<wbr />_rules</td>
+                            <td>Security group has 50 or fewer inbound rules and 50 or fewer outbound rules</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56</td>
+                            <td></td>
+                            <td>Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) has 0 inbound rules and 1 outbound rules.</td>
+                            <td><p class="show-read-more"><strong>Rule sprawl</strong> weakens <strong>least privilege</strong>: large rule sets can hide overly permissive entries, exposing services to the Internet or unintended peers. This enables unauthorized access, data exfiltration, and lateral movement, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and can threaten <strong>availability</strong> via abuse of exposed services.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>segmentation</strong>:<br />
+- Limit rules to required ports, protocols, and sources<br />
+- Split workloads into dedicated security groups per role<br />
+- Prefer SG-to-SG references over broad CIDRs<br />
+- Regularly review, deduplicate, and remove stale rules<br />
+- Layer controls (NACLs, private endpoints) for <strong>defense in depth</strong></p> <a class="read-more" href="https://hub.prowler.com/check/ec2_securitygroup_with_many_ingress_egress_rules"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.10.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;AWS-Foundational-Technical-Review: NETSEC-001
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>ec2</td>
+                            <td>us-east-1</td>
+                            <td>ec2<wbr />_securitygroup<wbr />_with<wbr />_many<wbr />_ingress<wbr />_egress<wbr />_rules</td>
+                            <td>Security group has 50 or fewer inbound rules and 50 or fewer outbound rules</td>
+                            <td>arn:aws:ec2:us-east-1:578631215514:security-group/sg-0d8b248939545d8d1</td>
+                            <td></td>
+                            <td>Security group default (sg-0d8b248939545d8d1) has 1 inbound rules and 1 outbound rules.</td>
+                            <td><p class="show-read-more"><strong>Rule sprawl</strong> weakens <strong>least privilege</strong>: large rule sets can hide overly permissive entries, exposing services to the Internet or unintended peers. This enables unauthorized access, data exfiltration, and lateral movement, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and can threaten <strong>availability</strong> via abuse of exposed services.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>segmentation</strong>:<br />
+- Limit rules to required ports, protocols, and sources<br />
+- Split workloads into dedicated security groups per role<br />
+- Prefer SG-to-SG references over broad CIDRs<br />
+- Regularly review, deduplicate, and remove stale rules<br />
+- Layer controls (NACLs, private endpoints) for <strong>defense in depth</strong></p> <a class="read-more" href="https://hub.prowler.com/check/ec2_securitygroup_with_many_ingress_egress_rules"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03
+
+&#x2022;KISA-ISMS-P-2023-korean: 2.10.2
+
+&#x2022;KISA-ISMS-P-2023: 2.10.2
+
+&#x2022;ISO27001-2022: A.8.20, A.8.21, A.8.22
+
+&#x2022;AWS-Foundational-Technical-Review: NETSEC-001
+</p></td>
+                        </tr>
+                        
+            </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Table search and paginator -->
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"
+        integrity="sha384-1CmrxMRARb6aLqgBO7yyAxTOQE2AKb9GfXnEo760AUcUmFx3ibVJJAzGytlQcNXd"
+        crossorigin="anonymous"></script>
+    <!-- https://datatables.net/download/index with jQuery, DataTables, Buttons, SearchPanes, and Select //-->
+    <script type="text/javascript"
+        src="https://cdn.datatables.net/v/dt/jqc-1.12.4/dt-1.10.25/b-1.7.1/sp-1.4.0/sl-1.3.3/datatables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialise the table with 50 rows, and some search/filtering panes
+            $('#findingsTable').DataTable({
+                responsive: true,
+                // Show 25, 50, 100 and All records
+                lengthChange: true,
+                lengthMenu: [[25, 50, 100, -1], [25, 50, 100, "All"]],
+                searchPanes: {
+                    cascadePanes: true,
+                    viewTotal: true,
+                },
+                dom: 'Blfrtip',
+                language: {
+                    // To enable a filter button instead of the filter row
+                    searchPanes: {
+                        clearMessage: 'Clear Filters',
+                        collapse: { 0: 'Filters', _: 'Filters (%d)' },
+                        initCollapsed: true
+
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'searchPanes',
+                        config: {
+                            cascadePanes: true,
+                            viewTotal: true,
+                            orderable: false
+                        }
+                    }
+                ],
+                columnDefs: [
+                    {
+                        searchPanes: {
+                            show: true,
+                            pagingType: 'numbers',
+                            searching: true
+                        },
+                        // Show all filters
+                        targets: [0, 1, 2, 3, 5, 7]
+                    }
+                ]
+            });
+            var maxLength = 30;
+            // ReadMore ReadLess
+            $(".show-read-more").each(function () {
+                var myStr = $(this).html();
+                var textLength = $(this).text().length;
+                if (textLength > maxLength) {
+                    // Find the position where to cut while preserving HTML tags and breaking at word boundaries
+                    var cutPosition = 0;
+                    var currentLength = 0;
+                    var inTag = false;
+                    var lastWordBoundary = 0;
+                    var tagStack = [];
+
+                    for (var i = 0; i < myStr.length; i++) {
+                        if (myStr[i] === '<') {
+                            inTag = true;
+                            // Track opening tags
+                            if (myStr[i + 1] !== '/') {
+                                var tagEnd = myStr.indexOf('>', i);
+                                if (tagEnd !== -1) {
+                                    var tagName = myStr.substring(i + 1, tagEnd).split(' ')[0];
+                                    tagStack.push(tagName);
+                                }
+                            } else {
+                                // Closing tag
+                                var tagEnd = myStr.indexOf('>', i);
+                                if (tagEnd !== -1) {
+                                    var tagName = myStr.substring(i + 2, tagEnd).split(' ')[0];
+                                    if (tagStack.length > 0) {
+                                        tagStack.pop();
+                                    }
+                                }
+                            }
+                        } else if (myStr[i] === '>') {
+                            inTag = false;
+                        } else if (!inTag) {
+                            currentLength++;
+                            // Only consider word boundaries if we're not inside any HTML tags
+                            if (tagStack.length === 0 && (myStr[i] === ' ' || myStr[i] === '.' || myStr[i] === ',' || myStr[i] === ';' || myStr[i] === ':' || myStr[i] === '!' || myStr[i] === '?')) {
+                                lastWordBoundary = i + 1;
+                            }
+
+                            if (currentLength >= maxLength) {
+                                // If we're inside HTML tags, find the next closing tag
+                                if (tagStack.length > 0) {
+                                    // Find the next closing tag for the current open tag
+                                    var nextClosingTag = '</' + tagStack[tagStack.length - 1] + '>';
+                                    var closingTagPos = myStr.indexOf(nextClosingTag, i);
+                                    if (closingTagPos !== -1) {
+                                        cutPosition = closingTagPos + nextClosingTag.length;
+                                    } else {
+                                        // If no closing tag found, use current position
+                                        cutPosition = i + 1;
+                                    }
+                                } else {
+                                    // Use the last word boundary if available, otherwise use current position
+                                    cutPosition = lastWordBoundary > 0 ? lastWordBoundary : i + 1;
+                                }
+                                break;
+                            }
+                        }
+                    }
+
+                    var newStr = myStr.substring(0, cutPosition);
+                    var removedStr = myStr.substring(cutPosition);
+                    $(this).empty().html(newStr);
+                    $(this).append(' <a href="javascript:void(0);" class="read-more">read more...</a>');
+                    $(this).append('<span class="more-text">' + removedStr + '</span>');
+                }
+            });
+            $(".read-more").click(function () {
+                $(this).siblings(".more-text").contents().unwrap();
+                $(this).remove();
+            });
+        });
+    </script>
+</body>
+
+</html>

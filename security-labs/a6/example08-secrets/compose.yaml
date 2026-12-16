@@ -1,0 +1,9 @@
+services:
+  secret-demo:
+    build: .
+    secrets:
+      - jwt_secret
+
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt

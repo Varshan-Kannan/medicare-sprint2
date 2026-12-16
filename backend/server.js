@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');
+const { readSecret } = require('./config/secrets');
 const authRoutes = require('./routes/authRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 const doctorRoutes = require('./routes/doctorRoutes');
@@ -34,12 +35,14 @@ app.use(errorHandler);
 
 if (require.main === module) {
   // FIX-3: refuse to start without a proper secret in .env
-  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  const jwtSecret = readSecret('jwt_secret', 'JWT_SECRET');
+  const mongoURI = readSecret('mongo_uri', 'MONGO_URI');
+  if (!jwtSecret || jwtSecret.length < 32) {
     console.error('JWT_SECRET is missing or too short (min 32 characters). Set it in backend/.env');
     process.exit(1);
   }
   const PORT = process.env.PORT || 5001;
-  connectDB(process.env.MONGO_URI)
+  connectDB(mongoURI)
     .then(() => app.listen(PORT, () => console.log(`MediCare API running on http://localhost:${PORT}`)))
     .catch((err) => {
       console.error('Could not connect to MongoDB:', err.message);

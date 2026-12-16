@@ -50,6 +50,17 @@ Generate a JWT secret: `node -e "console.log(require('crypto').randomBytes(48).t
 
 **Preview without a backend:** `VITE_DEMO=true npm run dev` in `frontend/` stores everything in the browser. Demo hospital login: `staff@demo.local` / `Hospital123`. Not for security testing.
 
+## Run it with Docker
+
+The root `Dockerfile` has backend and frontend build targets; Compose builds both services from it. Copy `backend/.env.example` to `backend/.env` first and set `MONGO_URI` to your MongoDB Atlas URI.
+
+```bash
+docker compose up -d --build
+docker compose exec backend node seed.js
+```
+
+Open http://localhost:8080. Commands for Docker, Trivy (A2) and Terraform (A3) are in COMMANDS.md.
+
 ## API
 
 | Method | Route | Who |

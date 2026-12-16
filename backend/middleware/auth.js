@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { readSecret } = require('../config/secrets');
 
 // Authentication: only requests with a valid JWT can reach protected routes
 async function protect(req, res, next) {
@@ -9,7 +10,7 @@ async function protect(req, res, next) {
 
   try {
     // FIX-3: secret comes from the environment (.env), not from the source code
-    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+    const decoded = jwt.verify(token, readSecret('jwt_secret', 'JWT_SECRET'), { algorithms: ['HS256'] });
     req.user = await User.findById(decoded.id);
     if (!req.user) return res.status(401).json({ message: 'Not authorized, please log in' });
     next();

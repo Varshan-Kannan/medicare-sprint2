@@ -1,6 +1,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { readSecret } = require('../config/secrets');
 const asyncHandler = require('../middleware/asyncHandler');
 const { validateRegister, validateLogin } = require('../middleware/validate');
 
@@ -8,7 +9,7 @@ const router = express.Router();
 
 function createToken(user) {
   // FIX-3: secret comes from the environment (.env), not from the source code
-  return jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1d', algorithm: 'HS256' });
+  return jwt.sign({ id: user._id }, readSecret('jwt_secret', 'JWT_SECRET'), { expiresIn: '1d', algorithm: 'HS256' });
 }
 
 // POST /api/auth/register

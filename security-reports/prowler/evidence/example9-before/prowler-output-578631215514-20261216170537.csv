@@ -1,0 +1,235 @@
+AUTH_METHOD;TIMESTAMP;ACCOUNT_UID;ACCOUNT_NAME;ACCOUNT_EMAIL;ACCOUNT_ORGANIZATION_UID;ACCOUNT_ORGANIZATION_NAME;ACCOUNT_TAGS;FINDING_UID;PROVIDER;CHECK_ID;CHECK_TITLE;CHECK_TYPE;STATUS;STATUS_EXTENDED;MUTED;SERVICE_NAME;SUBSERVICE_NAME;SEVERITY;RESOURCE_TYPE;RESOURCE_UID;RESOURCE_NAME;RESOURCE_DETAILS;RESOURCE_TAGS;PARTITION;REGION;DESCRIPTION;RISK;RELATED_URL;REMEDIATION_RECOMMENDATION_TEXT;REMEDIATION_RECOMMENDATION_URL;REMEDIATION_CODE_NATIVEIAC;REMEDIATION_CODE_TERRAFORM;REMEDIATION_CODE_CLI;REMEDIATION_CODE_OTHER;COMPLIANCE;CATEGORIES;DEPENDS_ON;RELATED_TO;NOTES;PROWLER_VERSION;ADDITIONAL_URLS;ACCOUNT_OU_UID;ACCOUNT_OU_NAME
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_ami_account_block_public_access-578631215514-us-east-1-578631215514;aws;ec2_ami_account_block_public_access;AMI block public access is enabled at the account level;Software and Configuration Checks/AWS Security Best Practices | Effects/Data Exposure;PASS;AMI Block Public Access is enabled in us-east-1.;False;ec2;;medium;Other;arn:aws:ec2:us-east-1:578631215514:account;578631215514;;;aws;us-east-1;AMI block public access configuration is assessed to see whether public sharing of AMIs is blocked in the account and Region. When enabled (`block-new-sharing`), no AMI in the Region can be made public regardless of individual image permissions.;Without blocking public access, AMIs could be accidentally or maliciously shared publicly, exposing baked-in secrets, source code, and infrastructure details to unauthorized actors.;;Enable AMI block public access (`block-new-sharing`) in every active Region. Apply guardrails (SCPs) to prevent it from being disabled, and review any AMIs that are currently shared publicly.;https://hub.prowler.com/check/ec2_ami_account_block_public_access;;"```hcl
+resource ""aws_ec2_image_block_public_access"" ""<example_resource_name>"" {
+  state = ""block-new-sharing"" # Blocks new public sharing of AMIs in the configured Region
+}
+```";aws ec2 enable-image-block-public-access --image-block-public-access-state block-new-sharing;"1. In the AWS console, select the target Region in the top-right.
+2. Go to EC2 > AMIs.
+3. In the AMIs page, choose Block public access for AMIs (or EC2 Dashboard > Account attributes > Data protection and security).
+4. Choose Manage and enable Block public access.
+5. Save changes.";;internet-exposed;;;;5.55.0;https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-intro.html | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/image-block-public-access.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_networkacl_allow_ingress_any_port-578631215514-us-east-1-acl-0b3e66d68d6fbb7d2;aws;ec2_networkacl_allow_ingress_any_port;Network ACL does not allow ingress from 0.0.0.0/0 to any port;Software and Configuration Checks/AWS Security Best Practices/Network Reachability | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark | TTPs/Initial Access/Unauthorized Access | Effects/Data Exposure;FAIL;Network ACL acl-0b3e66d68d6fbb7d2 has every port open to the Internet.;False;ec2;;high;AwsEc2NetworkAcl;arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2;acl-0b3e66d68d6fbb7d2;;;aws;us-east-1;**VPC network ACLs** with **inbound entries** that permit traffic from `0.0.0.0/0` to any port (any protocol) are identified at the subnet boundary.;Allowing Internet-wide ingress at the subnet layer enables broad port scanning and unsolicited connections. Attackers can probe and exploit exposed services, risking data disclosure and tampering (confidentiality, integrity) and causing outages via floods or brute-force (availability). Any security group lapse then lacks a compensating control.;;Adopt a **deny-by-default** NACL posture: block `0.0.0.0/0` and allow only required ports from trusted CIDRs. Apply **least privilege** using security groups for fine-grained access, with NACLs as coarse stateless filters. Review and prune rules regularly, and employ **defense in depth** with monitoring and alerting.;https://hub.prowler.com/check/ec2_networkacl_allow_ingress_any_port;"```yaml
+# CloudFormation: deny all inbound from the Internet on the NACL
+Resources:
+  NetworkAclDenyAllIngress:
+    Type: AWS::EC2::NetworkAclEntry
+    Properties:
+      NetworkAclId: ""<example_resource_id>""
+      RuleNumber: 100
+      Protocol: -1
+      Egress: false
+      RuleAction: deny       # CRITICAL: Denies ingress
+      CidrBlock: 0.0.0.0/0  # CRITICAL: From the Internet (any IP)
+```";"```hcl
+# Deny all inbound from the Internet on the NACL
+resource ""aws_network_acl_rule"" ""<example_resource_name>"" {
+  network_acl_id = ""<example_resource_id>""
+  rule_number    = 100
+  egress         = false
+  protocol       = ""-1""
+  rule_action    = ""deny""          # CRITICAL: Denies ingress
+  cidr_block     = ""0.0.0.0/0""      # CRITICAL: From the Internet (any IP)
+}
+```";aws ec2 replace-network-acl-entry --network-acl-id <example_resource_id> --ingress --rule-number <RULE_NUMBER> --protocol -1 --rule-action deny --cidr-block 0.0.0.0/0;"1. In AWS Console, go to VPC > Network ACLs
+2. Select the NACL used by the affected subnet
+3. Open the Inbound rules tab and click Edit inbound rules
+4. Find any rule that allows 0.0.0.0/0 to all ports and change Action to Deny (or delete the allow-all rule)
+5. Save changes";ProwlerThreatScore-1.0: 2.1.3 | CIS-2.0: 5.1 | CCC-v2025.10: CCC.Core.CN05.AR05 | CISA: your-data-2 | FedRAMP-Low-Revision-4: ac-17, cm-2, sc-7 | HIPAA: 164_308_a_1_ii_b, 164_312_e_1 | AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046 | NIST-800-171-Revision-2: 3_1_1, 3_1_2, 3_1_3, 3_1_14, 3_1_20, 3_4_1, 3_4_7, 3_13_1, 3_13_2, 3_13_5, 3_13_6 | NIST-800-53-Revision-5: ac_4_21, ac_17_b, ac_17_1, ac_17_4_a, ac_17_9, ac_17_10, cm_2_a, cm_2_2, cm_6_a, cm_7_b, cm_8_6, cm_9_b, sc_7_5, sc_7_7, sc_7_11, sc_7_12, sc_7_16, sc_7_21, sc_7_24_b, sc_7_25, sc_7_26, sc_7_27, sc_7_28, sc_7_a, sc_7_c | C5-2025: PI-01.01AC | FFIEC: d3-pc-am-b-10, d3-pc-im-b-1, d3-pc-im-b-2, d3-pc-im-b-6, d4-c-co-b-2 | CIS-3.0: 5.1 | SOC2: cc_6_6 | KISA-ISMS-P-2023-korean: 2.6.1, 2.10.2 | RBI-Cyber-Security-Framework: annex_i_1_3, annex_i_5_1 | KISA-ISMS-P-2023: 2.6.1, 2.10.2 | CIS-6.0: 6.2 | CIS-5.0: 5.2 | CIS-1.4: 5.1 | SecNumCloud-3.2: 13.2 | CIS-7.0: 6.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | NIST-CSF-1.1: ae_1, ac_3, ac_5, pt_4 | CIS-1.5: 5.1 | GxP-21-CFR-Part-11: 11.10-d, 11.10-g, 11.10-k | CIS-4.0.1: 5.2 | FedRamp-Moderate-Revision-4: ac-4, ac-17-1, ac-21-b, cm-2, sc-4, sc-7-3, sc-7 | NIST-800-53-Revision-4: ac_4, cm_2, sc_7_3, sc_7;internet-exposed;;;;5.55.0;https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html | https://support.icompaas.com/support/solutions/articles/62000233809-ensure-no-network-acls-allow-ingress-from-0-0-0-0-0-to-any-port;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_networkacl_allow_ingress_tcp_port_22-578631215514-us-east-1-acl-0b3e66d68d6fbb7d2;aws;ec2_networkacl_allow_ingress_tcp_port_22;Network ACL does not allow ingress from the Internet to TCP port 22 (SSH);Software and Configuration Checks/AWS Security Best Practices/Network Reachability | TTPs/Initial Access;FAIL;Network ACL acl-0b3e66d68d6fbb7d2 has SSH port 22 open to the Internet.;False;ec2;;medium;AwsEc2NetworkAcl;arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2;acl-0b3e66d68d6fbb7d2;;;aws;us-east-1;**VPC network ACLs** are evaluated for inbound rules that permit `0.0.0.0/0` to access **SSH** on `TCP 22` at the subnet boundary.;"An ACL allowing Internet-wide SSH erodes **defense in depth**. Systems reachable on `TCP 22` face **brute-force**, credential stuffing, reconnaissance, and SSH exploit attempts.
+
+Changes to routes or security groups can create direct exposure, enabling unauthorized access and **lateral movement**, undermining **confidentiality** and **integrity**.";;"Apply **least privilege** at the subnet layer:
+- Do not allow `0.0.0.0/0` to `TCP 22`
+- Restrict SSH to trusted sources, or avoid direct SSH via **Session Manager** or a bastion behind **VPN**
+
+Pair tight **security groups** with periodic rule reviews and change control to maintain **defense in depth**.";https://hub.prowler.com/check/ec2_networkacl_allow_ingress_tcp_port_22;"```yaml
+# CloudFormation: Deny SSH (22) from Internet on the NACL
+Resources:
+  <example_resource_name>:
+    Type: AWS::EC2::NetworkAclEntry
+    Properties:
+      NetworkAclId: <example_resource_id>
+      RuleNumber: 1
+      Protocol: 6
+      RuleAction: deny   # Critical: blocks the traffic instead of allowing it
+      Egress: false
+      CidrBlock: 0.0.0.0/0  # Critical: matches Internet sources
+      PortRange:
+        From: 22           # Critical: SSH port
+        To: 22
+```";"```hcl
+# Deny SSH (22) from Internet on the NACL
+resource ""aws_network_acl_rule"" ""<example_resource_name>"" {
+  network_acl_id = ""<example_resource_id>""
+  rule_number    = 1
+  egress         = false
+  protocol       = ""tcp""
+  rule_action    = ""deny""          # Critical: blocks SSH ingress
+  cidr_block     = ""0.0.0.0/0""     # Critical: Internet sources
+  from_port      = 22               # Critical: SSH port
+  to_port        = 22
+}
+```";aws ec2 replace-network-acl-entry --network-acl-id <NETWORK_ACL_ID> --ingress --rule-number <RULE_NUMBER> --protocol 6 --rule-action deny --cidr-block 0.0.0.0/0 --port-range From=22,To=22;"1. In AWS Console, go to VPC > Network ACLs
+2. Select <example_resource_name> and open the Inbound rules tab
+3. Delete any rule that ALLOWS TCP port 22 from 0.0.0.0/0 or ::/0
+4. Save changes
+5. If you cannot delete it, edit the rule and set Action to Deny for TCP port 22 with source 0.0.0.0/0 (and ::/0 if present), then save";ProwlerThreatScore-1.0: 2.1.3 | CIS-2.0: 5.1 | CCC-v2025.10: CCC.Core.CN01.AR02 | AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP02, SEC05-BP03 | MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046 | PCI-3.2.1: 1.2, 1.2.1, 1.2.1.a, 1.2.1.b, 1.2.1.c, 1.2.3, 1.2.3.b, 1.3, 1.3.2 | C5-2025: PI-01.01AC | NIS2: 6.7.2.g | AWS-Foundational-Security-Best-Practices: EC2.21 | CIS-3.0: 5.1 | SOC2: cc_6_6 | KISA-ISMS-P-2023-korean: 2.6.1, 2.6.6, 2.10.2 | KISA-ISMS-P-2023: 2.6.1, 2.6.6, 2.10.2 | CIS-6.0: 6.2 | CIS-5.0: 5.2 | CIS-1.4: 5.1 | CIS-7.0: 6.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | CIS-1.5: 5.1 | CIS-4.0.1: 5.2;internet-exposed;;;;5.55.0;https://support.icompaas.com/support/solutions/articles/62000233578-ensure-no-network-acls-allow-ingress-from-0-0-0-0-0-to-ssh-port-22 | https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_networkacl_allow_ingress_tcp_port_3389-578631215514-us-east-1-acl-0b3e66d68d6fbb7d2;aws;ec2_networkacl_allow_ingress_tcp_port_3389;Network ACL does not allow ingress from the Internet to TCP port 3389 (RDP);Software and Configuration Checks/AWS Security Best Practices/Network Reachability | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark | TTPs/Initial Access;FAIL;Network ACL acl-0b3e66d68d6fbb7d2 has Microsoft RDP port 3389 open to the Internet.;False;ec2;;medium;AwsEc2NetworkAcl;arn:aws:ec2:us-east-1:578631215514:network-acl/acl-0b3e66d68d6fbb7d2;acl-0b3e66d68d6fbb7d2;;;aws;us-east-1;"**VPC network ACLs** with inbound rules allowing **RDP** on `TCP 3389` from `0.0.0.0/0` are identified.
+
+Assessment focuses on subnet-level ACL entries that permit this traffic.";Internet-exposed **RDP** enables **password spraying**, brute force, and exploitation of RDP flaws to gain remote control. Allowing it at the subnet layer weakens **defense in depth**-a misconfigured security group or route can expose instances-leading to data exfiltration, privilege escalation, and ransomware, impacting confidentiality and integrity.;;"Enforce **least privilege**: do not allow `TCP 3389` from `0.0.0.0/0` in network ACLs.
+
+- Restrict RDP to specific admin IP ranges
+- Prefer **bastion hosts** or **Session Manager** over direct RDP
+- Use private subnets and layer controls for **defense in depth**";https://hub.prowler.com/check/ec2_networkacl_allow_ingress_tcp_port_3389;"```yaml
+# CloudFormation: deny inbound RDP (TCP 3389) from the Internet on an existing NACL
+Resources:
+  NetworkAclDenyRDP:
+    Type: AWS::EC2::NetworkAclEntry
+    Properties:
+      NetworkAclId: <example_resource_id>
+      RuleNumber: 1                 # Critical: ensure this deny is evaluated before any allow
+      Protocol: 6                   # TCP
+      Egress: false                 # Ingress rule
+      RuleAction: deny              # Critical: block the traffic
+      CidrBlock: 0.0.0.0/0          # Critical: Internet source
+      PortRange:
+        From: 3389                  # Critical: RDP port
+        To: 3389
+```";"```hcl
+# Deny inbound RDP (TCP 3389) from the Internet on an existing NACL
+resource ""aws_network_acl_rule"" ""<example_resource_name>"" {
+  network_acl_id = ""<example_resource_id>""
+  rule_number    = 1                 # Critical: lower than any allow so deny takes precedence
+  egress         = false             # Ingress rule
+  protocol       = ""tcp""
+  rule_action    = ""deny""            # Critical: block the traffic
+  cidr_block     = ""0.0.0.0/0""       # Critical: Internet source
+  from_port      = 3389              # Critical: RDP port
+  to_port        = 3389
+}
+```";aws ec2 delete-network-acl-entry --network-acl-id <NETWORK_ACL_ID> --ingress --rule-number <RULE_NUMBER>;"1. In the AWS Console, go to VPC > Network ACLs and select the ACL used by the affected subnet(s)
+2. Open the Inbound rules tab
+3. Find any rule allowing TCP port 3389 (RDP) from 0.0.0.0/0 or ::/0
+4. Select that rule and click Delete, then Save
+5. If you must keep broad allows, instead click Edit inbound rules and add a new rule with a lower rule number that Denies TCP 3389 from 0.0.0.0/0, then Save";ProwlerThreatScore-1.0: 2.1.3 | CIS-2.0: 5.1 | AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | MITRE-ATTACK: T1199, T1048, T1499, T1498, T1046 | PCI-3.2.1: 1.2, 1.2.1, 1.2.1.a, 1.2.1.b, 1.2.1.c, 1.2.3, 1.2.3.b, 1.3, 1.3.2 | PCI-4.0: 1.2.8.21, 1.3.1.24, 1.3.2.24, 1.4.2.22, 1.5.1.21, A1.1.3.21 | C5-2025: PI-01.01AC | NIS2: 6.7.2.g | AWS-Foundational-Security-Best-Practices: EC2.21 | CIS-3.0: 5.1 | SOC2: cc_6_6 | KISA-ISMS-P-2023-korean: 2.6.1, 2.6.6, 2.10.2 | KISA-ISMS-P-2023: 2.6.1, 2.6.6, 2.10.2 | CIS-6.0: 6.2 | CIS-5.0: 5.2 | CIS-1.4: 5.1 | CIS-7.0: 6.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | CIS-1.5: 5.1 | CIS-4.0.1: 5.2;internet-exposed;;;;5.55.0;https://support.icompaas.com/support/solutions/articles/62000223179-ensure-no-network-acls-allow-ingress-from-0-0-0-0-0-to-microsoft-rdp-port-3389- | https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_securitygroup_from_launch_wizard-578631215514-us-east-1-sg-0d8b248939545d8d1;aws;ec2_securitygroup_from_launch_wizard;Security group not created using the EC2 Launch Wizard;Software and Configuration Checks/AWS Security Best Practices/Network Reachability;PASS;Security group default (sg-0d8b248939545d8d1) was not created using the EC2 Launch Wizard.;False;ec2;;medium;AwsEc2SecurityGroup;arn:aws:ec2:us-east-1:578631215514:security-group/sg-0d8b248939545d8d1;sg-0d8b248939545d8d1;default;;aws;us-east-1;**EC2 security groups** whose names include `launch-wizard` are identified as created by the **EC2 Launch Wizard**, distinguishing auto-generated groups from curated, baseline-controlled groups.;"Wizard-generated groups often include **overly permissive rules** (e.g., `0.0.0.0/0` to admin ports), expanding exposure. Attackers can run **port scans** and **brute-force** to gain entry, then **lateral movement** and **data exfiltration**, impacting **confidentiality** and **integrity**; broad egress aids command-and-control.";;Replace or harden these groups. Apply **least privilege**: restrict inbound to required sources, avoid public admin ports, and minimize egress. Use approved baseline security groups, enforce change control with IaC and guardrails, prefer private administration (bastion or Session Manager), and remove unused rules.;https://hub.prowler.com/check/ec2_securitygroup_from_launch_wizard;"```yaml
+# CloudFormation: create a security group not named by Launch Wizard
+Resources:
+  <example_resource_name>:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SG not created by Launch Wizard
+      VpcId: <example_resource_id>
+      GroupName: <example_resource_name>  # Critical: name does NOT contain ""launch-wizard"" to avoid FAIL
+```";"```hcl
+# Create a security group not named by Launch Wizard
+resource ""aws_security_group"" ""<example_resource_name>"" {
+  name   = ""<example_resource_name>""  # Critical: name does NOT contain ""launch-wizard"" to avoid FAIL
+  vpc_id = ""<example_resource_id>""
+}
+```";aws ec2 delete-security-group --group-id <SECURITY_GROUP_ID>;"1. In the AWS console, go to EC2 > Network & Security > Security Groups
+2. In the search box, filter by Name contains ""launch-wizard""
+3. For each matching group, open the References tab and remove it from any ENIs/instances by replacing it with a different security group
+4. Select the launch-wizard security group and choose Actions > Delete security group > Delete
+5. Verify no security groups remain with names containing ""launch-wizard""";AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | KISA-ISMS-P-2023-korean: 2.10.2 | KISA-ISMS-P-2023: 2.10.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | ENS-RD2022: mp.com.1.aws.sg.1;;;;;5.55.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/EC2/security-group-prefixed-with-launch-wizard.html | https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_securitygroup_from_launch_wizard-578631215514-us-east-1-sg-0167c81e3b1ed2e56;aws;ec2_securitygroup_from_launch_wizard;Security group not created using the EC2 Launch Wizard;Software and Configuration Checks/AWS Security Best Practices/Network Reachability;PASS;Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) was not created using the EC2 Launch Wizard.;False;ec2;;medium;AwsEc2SecurityGroup;arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56;sg-0167c81e3b1ed2e56;medicare-cspm-lab-sg;;aws;us-east-1;**EC2 security groups** whose names include `launch-wizard` are identified as created by the **EC2 Launch Wizard**, distinguishing auto-generated groups from curated, baseline-controlled groups.;"Wizard-generated groups often include **overly permissive rules** (e.g., `0.0.0.0/0` to admin ports), expanding exposure. Attackers can run **port scans** and **brute-force** to gain entry, then **lateral movement** and **data exfiltration**, impacting **confidentiality** and **integrity**; broad egress aids command-and-control.";;Replace or harden these groups. Apply **least privilege**: restrict inbound to required sources, avoid public admin ports, and minimize egress. Use approved baseline security groups, enforce change control with IaC and guardrails, prefer private administration (bastion or Session Manager), and remove unused rules.;https://hub.prowler.com/check/ec2_securitygroup_from_launch_wizard;"```yaml
+# CloudFormation: create a security group not named by Launch Wizard
+Resources:
+  <example_resource_name>:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SG not created by Launch Wizard
+      VpcId: <example_resource_id>
+      GroupName: <example_resource_name>  # Critical: name does NOT contain ""launch-wizard"" to avoid FAIL
+```";"```hcl
+# Create a security group not named by Launch Wizard
+resource ""aws_security_group"" ""<example_resource_name>"" {
+  name   = ""<example_resource_name>""  # Critical: name does NOT contain ""launch-wizard"" to avoid FAIL
+  vpc_id = ""<example_resource_id>""
+}
+```";aws ec2 delete-security-group --group-id <SECURITY_GROUP_ID>;"1. In the AWS console, go to EC2 > Network & Security > Security Groups
+2. In the search box, filter by Name contains ""launch-wizard""
+3. For each matching group, open the References tab and remove it from any ENIs/instances by replacing it with a different security group
+4. Select the launch-wizard security group and choose Actions > Delete security group > Delete
+5. Verify no security groups remain with names containing ""launch-wizard""";AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | KISA-ISMS-P-2023-korean: 2.10.2 | KISA-ISMS-P-2023: 2.10.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | ENS-RD2022: mp.com.1.aws.sg.1;;;;;5.55.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/EC2/security-group-prefixed-with-launch-wizard.html | https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_securitygroup_not_used-578631215514-us-east-1-sg-0167c81e3b1ed2e56;aws;ec2_securitygroup_not_used;Non-default EC2 security group is in use;Software and Configuration Checks/AWS Security Best Practices;FAIL;Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) it is not being used.;False;ec2;;low;AwsEc2SecurityGroup;arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56;sg-0167c81e3b1ed2e56;medicare-cspm-lab-sg;;aws;us-east-1;EC2 security groups, except `default`, are assessed for **unused** status: zero attached network interfaces, no AWS Lambda associations, no AWS Batch compute environment associations, and no references from other security groups.;Orphaned security groups may later be attached with **overly permissive rules** without review, enabling unintended inbound or lateral access that compromises **confidentiality** and **integrity**. They also create **configuration drift**, increasing the chance of misapplied access controls.;;Apply **least privilege** and strong lifecycle management: delete or quarantine **unused security groups**, enforce ownership tags and retention policies, review regularly, and manage changes via IaC with approvals. Restrict who can attach groups and use guardrails to prevent reuse of stale or permissive groups.;https://hub.prowler.com/check/ec2_securitygroup_not_used;;"```hcl
+# Destroy the unused non-default security group
+resource ""aws_security_group"" ""<example_resource_name>"" {
+  count = 0 # Critical: setting count=0 removes/destroys this unused SG
+}
+```";aws ec2 delete-security-group --group-id <SECURITY_GROUP_ID>;"1. In the AWS Console, go to EC2 > Security Groups
+2. Select the non-default security group that shows Used by = 0 (no network interfaces or resources)
+3. Click Actions > Delete security group > Delete";AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | AWS-Foundational-Security-Best-Practices: EC2.22 | KISA-ISMS-P-2023-korean: 2.10.2 | NIST-CSF-2.0: ac_5, ip_1 | KISA-ISMS-P-2023: 2.10.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | AWS-Foundational-Technical-Review: NETSEC-001 | ENS-RD2022: mp.com.1.aws.sg.3;trust-boundaries;;;;5.55.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/EC2/default-security-group-unrestricted.html | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_securitygroup_with_many_ingress_egress_rules-578631215514-us-east-1-sg-0d8b248939545d8d1;aws;ec2_securitygroup_with_many_ingress_egress_rules;Security group has 50 or fewer inbound rules and 50 or fewer outbound rules;Software and Configuration Checks/AWS Security Best Practices/Network Reachability | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark;PASS;Security group default (sg-0d8b248939545d8d1) has 1 inbound rules and 1 outbound rules.;False;ec2;;medium;AwsEc2SecurityGroup;arn:aws:ec2:us-east-1:578631215514:security-group/sg-0d8b248939545d8d1;sg-0d8b248939545d8d1;default;;aws;us-east-1;**EC2 security groups** are evaluated for excessive rule counts, flagging groups where `ingress` or `egress` entries exceed the configured threshold (default `50`). This targets groups with unusually large rule sets that complicate access control.;**Rule sprawl** weakens **least privilege**: large rule sets can hide overly permissive entries, exposing services to the Internet or unintended peers. This enables unauthorized access, data exfiltration, and lateral movement, impacting **confidentiality** and **integrity**, and can threaten **availability** via abuse of exposed services.;;"Apply **least privilege** and **segmentation**:
+- Limit rules to required ports, protocols, and sources
+- Split workloads into dedicated security groups per role
+- Prefer SG-to-SG references over broad CIDRs
+- Regularly review, deduplicate, and remove stale rules
+- Layer controls (NACLs, private endpoints) for **defense in depth**";https://hub.prowler.com/check/ec2_securitygroup_with_many_ingress_egress_rules;"```yaml
+# CloudFormation: Security group with limited number of rules
+Resources:
+  <example_resource_name>:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ""<example_resource_name>""
+      VpcId: <example_resource_id>
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 10.0.0.0/8  # Critical: keep total inbound rules  50; this example defines only 1 rule to ensure compliance
+```";"```hcl
+# Terraform: Security group with limited number of rules
+resource ""aws_security_group"" ""<example_resource_name>"" {
+  name   = ""<example_resource_name>""
+  vpc_id = ""<example_resource_id>""
+
+  ingress {                      # Critical: keep total ingress/egress rules  50; single rule ensures PASS
+    from_port   = 443
+    to_port     = 443
+    protocol    = ""tcp""
+    cidr_blocks = [""10.0.0.0/8""]
+  }
+}
+```";;"1. In the AWS console, go to EC2 > Security Groups
+2. Select the security group that FAILED
+3. In Inbound rules, click Edit inbound rules
+4. Delete rules until the inbound rule count is 50 or fewer, then Save
+5. In Outbound rules, click Edit outbound rules
+6. Delete rules until the outbound rule count is 50 or fewer, then Save";AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | KISA-ISMS-P-2023-korean: 2.10.2 | KISA-ISMS-P-2023: 2.10.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | AWS-Foundational-Technical-Review: NETSEC-001;trust-boundaries;;;;5.55.0;https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html | https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/EC2/security-group-rules-counts.html;;
+profile: None;2026-12-16 17:05:37.868817;578631215514;VARSHAN-RAMASAMY-KANNAN-Team Management Account;varshanramasamy.k@atriauniversity.edu.in;arn:aws:organizations::578631215514:organization/o-fvpwyvxduj;o-fvpwyvxduj;;prowler-aws-ec2_securitygroup_with_many_ingress_egress_rules-578631215514-us-east-1-sg-0167c81e3b1ed2e56;aws;ec2_securitygroup_with_many_ingress_egress_rules;Security group has 50 or fewer inbound rules and 50 or fewer outbound rules;Software and Configuration Checks/AWS Security Best Practices/Network Reachability | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark;PASS;Security group medicare-cspm-lab-sg (sg-0167c81e3b1ed2e56) has 1 inbound rules and 1 outbound rules.;False;ec2;;medium;AwsEc2SecurityGroup;arn:aws:ec2:us-east-1:578631215514:security-group/sg-0167c81e3b1ed2e56;sg-0167c81e3b1ed2e56;medicare-cspm-lab-sg;;aws;us-east-1;**EC2 security groups** are evaluated for excessive rule counts, flagging groups where `ingress` or `egress` entries exceed the configured threshold (default `50`). This targets groups with unusually large rule sets that complicate access control.;**Rule sprawl** weakens **least privilege**: large rule sets can hide overly permissive entries, exposing services to the Internet or unintended peers. This enables unauthorized access, data exfiltration, and lateral movement, impacting **confidentiality** and **integrity**, and can threaten **availability** via abuse of exposed services.;;"Apply **least privilege** and **segmentation**:
+- Limit rules to required ports, protocols, and sources
+- Split workloads into dedicated security groups per role
+- Prefer SG-to-SG references over broad CIDRs
+- Regularly review, deduplicate, and remove stale rules
+- Layer controls (NACLs, private endpoints) for **defense in depth**";https://hub.prowler.com/check/ec2_securitygroup_with_many_ingress_egress_rules;"```yaml
+# CloudFormation: Security group with limited number of rules
+Resources:
+  <example_resource_name>:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ""<example_resource_name>""
+      VpcId: <example_resource_id>
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 10.0.0.0/8  # Critical: keep total inbound rules  50; this example defines only 1 rule to ensure compliance
+```";"```hcl
+# Terraform: Security group with limited number of rules
+resource ""aws_security_group"" ""<example_resource_name>"" {
+  name   = ""<example_resource_name>""
+  vpc_id = ""<example_resource_id>""
+
+  ingress {                      # Critical: keep total ingress/egress rules  50; single rule ensures PASS
+    from_port   = 443
+    to_port     = 443
+    protocol    = ""tcp""
+    cidr_blocks = [""10.0.0.0/8""]
+  }
+}
+```";;"1. In the AWS console, go to EC2 > Security Groups
+2. Select the security group that FAILED
+3. In Inbound rules, click Edit inbound rules
+4. Delete rules until the inbound rule count is 50 or fewer, then Save
+5. In Outbound rules, click Edit outbound rules
+6. Delete rules until the outbound rule count is 50 or fewer, then Save";AWS-Well-Architected-Framework-Security-Pillar: SEC05-BP03 | KISA-ISMS-P-2023-korean: 2.10.2 | KISA-ISMS-P-2023: 2.10.2 | ISO27001-2022: A.8.20, A.8.21, A.8.22 | AWS-Foundational-Technical-Review: NETSEC-001;trust-boundaries;;;;5.55.0;https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html | https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/EC2/security-group-rules-counts.html;;

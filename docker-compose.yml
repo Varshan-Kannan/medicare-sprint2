@@ -1,0 +1,26 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    image: medicare-backend:v1
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "5001"
+      CLIENT_URL: http://localhost:8080
+    expose:
+      - "5001"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+    image: medicare-frontend:v1
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend

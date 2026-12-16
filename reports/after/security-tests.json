@@ -1,0 +1,43 @@
+{
+  "target": "http://localhost:5001",
+  "date": "2026-11-24T10:05:32.148Z",
+  "functional": true,
+  "results": [
+    {
+      "id": 1,
+      "name": "Missing security headers",
+      "result": "FIXED",
+      "evidence": "Security headers present, X-Powered-By hidden"
+    },
+    {
+      "id": 2,
+      "name": "Insufficient input validation (mass assignment)",
+      "result": "FIXED",
+      "evidence": "User B sent createdBy = User A -> ignored (record saved under User B) (HTTP 201); invalid date -> HTTP 400"
+    },
+    {
+      "id": 3,
+      "name": "Hardcoded JWT secret",
+      "result": "FIXED",
+      "evidence": "Token forged with the hardcoded secret -> HTTP 401"
+    },
+    {
+      "id": 4,
+      "name": "Broken access control (IDOR)",
+      "result": "FIXED",
+      "evidence": "User B on User A's record -> view 404, edit 404, delete 404"
+    },
+    {
+      "id": 5,
+      "name": "Information disclosure (error details)",
+      "result": "FIXED",
+      "evidence": "HTTP 400: {\"message\":\"Invalid appointment ID\"}"
+    },
+    {
+      "id": 6,
+      "name": "NoSQL injection (login)",
+      "result": "FIXED",
+      "evidence": "email = {\"$regex\": \"^user\"} -> HTTP 400"
+    }
+  ]
+}

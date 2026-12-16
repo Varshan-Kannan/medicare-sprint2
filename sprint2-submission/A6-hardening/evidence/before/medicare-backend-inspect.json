@@ -1,0 +1,219 @@
+[
+  {
+    "Id": "ab7e7af194ddd2472a3b9f8c9deda1e353be41eb753ad390e877836efdd850c4",
+    "Created": "2026-12-16T19:04:50.356330132Z",
+    "Path": "docker-entrypoint.sh",
+    "Args": [
+      "npm",
+      "start"
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 4728,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-16T19:04:50.421417507Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Image": "sha256:f17126950a703afb555f411f384f15c25cfa6ac011a5894ffc2e68c2492540f9",
+    "ResolvConfPath": "/var/lib/docker/containers/ab7e7af194ddd2472a3b9f8c9deda1e353be41eb753ad390e877836efdd850c4/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/ab7e7af194ddd2472a3b9f8c9deda1e353be41eb753ad390e877836efdd850c4/hostname",
+    "HostsPath": "/var/lib/docker/containers/ab7e7af194ddd2472a3b9f8c9deda1e353be41eb753ad390e877836efdd850c4/hosts",
+    "LogPath": "",
+    "Name": "/medicare-baseline-backend-1",
+    "RestartCount": 0,
+    "Driver": "overlayfs",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": null,
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "local",
+        "Config": {}
+      },
+      "NetworkMode": "medicare-baseline_default",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": null,
+      "DnsOptions": null,
+      "DnsSearch": null,
+      "ExtraHosts": [],
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 0,
+      "NanoCpus": 0,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": null,
+      "BlkioDeviceReadBps": null,
+      "BlkioDeviceWriteBps": null,
+      "BlkioDeviceReadIOps": null,
+      "BlkioDeviceWriteIOps": null,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": null,
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "MemoryReservation": 0,
+      "MemorySwap": 0,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": null,
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/acpi",
+        "/proc/asound",
+        "/proc/interrupts",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/sys/devices/virtual/powercap",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "Storage": {
+      "RootFS": {
+        "Snapshot": {
+          "Name": "overlayfs"
+        }
+      }
+    },
+    "Mounts": [],
+    "Config": {
+      "Hostname": "ab7e7af194dd",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "ExposedPorts": {
+        "5001/tcp": {}
+      },
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "[removed for submission - environment variables may contain secrets]"
+      ],
+      "Cmd": [
+        "npm",
+        "start"
+      ],
+      "Image": "medicare-backend:v1",
+      "Volumes": null,
+      "WorkingDir": "/app",
+      "Entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "Labels": {
+        "com.docker.compose.config-hash": "e2652e25008bc7d934cb29bc825f4f1e6af0d792e1e5737457e792c8aa91dbc6",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:db74e493dbc392687d01e1951fcf9cf1d62f691380b8af5c86208c1307852bac",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "medicare-baseline",
+        "com.docker.compose.project.config_files": "/Users/vrk/Downloads/medicare_v2_submission/medicare_v2/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/Users/vrk/Downloads/medicare_v2_submission/medicare_v2",
+        "com.docker.compose.service": "backend",
+        "com.docker.compose.version": "5.8.1"
+      }
+    },
+    "NetworkSettings": {
+      "SandboxID": "19b1c206126fc48d3bb13369d6f1a60d5df2e6b40f548da544ca8f61d03c9f9c",
+      "SandboxKey": "/var/run/docker/netns/19b1c206126f",
+      "Ports": {
+        "5001/tcp": null
+      },
+      "Networks": {
+        "medicare-baseline_default": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": [
+            "medicare-baseline-backend-1",
+            "backend"
+          ],
+          "DriverOpts": null,
+          "GwPriority": 0,
+          "NetworkID": "88c71b99ce0d17b29704e8586d932db4b6bb9d5914d8b6c8db4258ee633455c1",
+          "EndpointID": "bf27de78e264a4c005e6be42f4b229a5127bd2c6c6bf8211a338521fe0878968",
+          "Gateway": "172.23.0.1",
+          "IPAddress": "172.23.0.2",
+          "MacAddress": "86:a2:f7:76:d3:cf",
+          "IPPrefixLen": 16,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "DNSNames": [
+            "medicare-baseline-backend-1",
+            "backend",
+            "ab7e7af194dd"
+          ]
+        }
+      }
+    },
+    "ImageManifestDescriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:db74e493dbc392687d01e1951fcf9cf1d62f691380b8af5c86208c1307852bac",
+      "size": 1812,
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      }
+    }
+  }
+]

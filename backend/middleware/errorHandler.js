@@ -7,6 +7,10 @@ function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ message: 'Invalid request body' });
   }
+  // Request body larger than the 10kb limit set in server.js
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ message: 'Request body too large' });
+  }
   // Duplicate key (for example an email that is already registered)
   if (err.code === 11000) {
     return res.status(400).json({ message: 'Email is already registered' });

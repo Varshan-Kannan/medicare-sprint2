@@ -1,0 +1,78 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 100
+    networks:
+      - frontend-net
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    expose:
+      - "5001"
+    environment:
+      PORT: "5001"
+      CLIENT_URL: http://localhost:8080
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    secrets:
+      - jwt_secret
+      - mongo_uri
+    networks:
+      - frontend-net
+      - database-net
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: medicareadmin
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_password
+    secrets:
+      - mongo_password
+    volumes:
+      - mongo-data:/data/db
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    cpus: 0.75
+    networks:
+      - database-net
+
+networks:
+  frontend-net:
+  database-net:
+    internal: true
+
+volumes:
+  mongo-data:
+
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+  mongo_uri:
+    file: ./secrets/mongo_uri.txt
+  mongo_password:
+    file: ./secrets/mongo_password.txt

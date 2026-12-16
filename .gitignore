@@ -5,3 +5,17 @@ node_modules/
 dist/
 build/
 *.log
+
+# Trivy
+*.tar
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+secrets/

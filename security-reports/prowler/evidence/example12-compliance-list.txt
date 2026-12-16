@@ -1,0 +1,76 @@
+[1;92m                         _
+ _ __  _ __ _____      _| | ___ _ __
+| '_ \| '__/ _ \ \ /\ / / |/ _ \ '__|
+| |_) | | | (_) \ V  V /| |  __/ |
+| .__/|_|  \___/ \_/\_/ |_|\___|_| CLI - v5.55.0
+|_|
+
+[33mDate: 2026-12-16 17:31:38[0m
+
+
+[1;92m│[0m [1mThis scan is a snapshot 📸. Prowler Cloud gives you the full picture.[0m
+[1;92m│[0m Import this scan's OCSF report or scan continuously, with managed workflows.
+[1;92m│[0m
+[1;92m│[0m [32m✓[0m [1mExploitable Issues[0m - findings chained into attack paths, with the fix.
+[1;92m│[0m [32m✓[0m [1mFindings Triage[0m - history, trends, false positives and accepted risk.
+[1;92m│[0m [32m✓[0m [1mLighthouse AI + MCP[0m - ask, prioritize and remediate from your AI tools.
+[1;92m│[0m [32m✓[0m [1mLive Compliance[0m - 50+ frameworks across providers and accounts.
+[1;92m│[0m [32m✓[0m [1mAlerts & Integrations[0m - Jira, Slack, Security Hub, S3, SSO and RBAC.
+[1;92m│[0m [32m✓[0m [1mScheduled Scans[0m - connect your whole AWS Organization in minutes.
+[1;92m│[0m
+[1;92m│[0m [1;92mStart free at 👉 ]8;;https://cloud.prowler.com/sign-up?utm_source=prowler-cli\cloud.prowler.com]8;;\[0m
+[1;92m│[0m Nothing is uploaded automatically.
+
+- asd_essential_eight_aws
+- aws_account_security_onboarding_aws
+- aws_ai_security_framework_aws
+- aws_audit_manager_control_tower_guardrails_aws
+- aws_foundational_security_best_practices_aws
+- aws_foundational_technical_review_aws
+- aws_well_architected_framework_reliability_pillar_aws
+- aws_well_architected_framework_security_pillar_aws
+- c5_aws
+- ccc_aws
+- cis_1.4_aws
+- cis_1.5_aws
+- cis_2.0_aws
+- cis_3.0_aws
+- cis_4.0_aws
+- cis_5.0_aws
+- cis_6.0_aws
+- cis_7.0_aws
+- cis_controls_8.1
+- cisa_aws
+- cmmc_2.0
+- csa_ccm_4.0
+- dora_2022_2554
+- ens_rd2022_aws
+- fedramp_20x_frr_class_c_2026
+- fedramp_20x_ksi_2026
+- fedramp_low_revision_4_aws
+- fedramp_moderate_revision_4_aws
+- ffiec_aws
+- gdpr_aws
+- gxp_21_cfr_part_11_aws
+- gxp_eu_annex_11_aws
+- hipaa_aws
+- iso27001_2013_aws
+- iso27001_2022_aws
+- kisa_isms_p_2023_aws
+- kisa_isms_p_2023_korean_aws
+- mitre_attack_aws
+- nis2_aws
+- nist_800_171_revision_2_aws
+- nist_800_53_revision_4_aws
+- nist_800_53_revision_5_aws
+- nist_csf_1.1_aws
+- nist_csf_2.0_aws
+- pci_3.2.1_aws
+- pci_4.0_aws
+- prowler_threatscore_aws
+- rbi_cyber_security_framework_aws
+- secnumcloud_3.2_aws
+- soc2_aws
+
+There are [33m50[0m available Compliance Frameworks.
+

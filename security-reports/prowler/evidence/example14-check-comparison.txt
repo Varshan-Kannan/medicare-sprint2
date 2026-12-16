@@ -1,0 +1,20 @@
+RESOLVED (failed before, not after):
+
+NEW (lab resources added after baseline):
+   cloudtrail_s3_dataevents_read_enabled trail
+   cloudtrail_s3_dataevents_write_enabled trail
+   ec2_networkacl_allow_ingress_any_port network-acl/acl-0b3e66d68d6fbb7d2
+   ec2_networkacl_allow_ingress_tcp_port_22 network-acl/acl-0b3e66d68d6fbb7d2
+   ec2_networkacl_allow_ingress_tcp_port_3389 network-acl/acl-0b3e66d68d6fbb7d2
+   ec2_securitygroup_not_used security-group/sg-0167c81e3b1ed2e56
+   s3_account_level_public_access_blocks account
+   s3_bucket_cross_region_replication medicare-cspm-lab-578631215514
+   s3_bucket_event_notifications_enabled medicare-cspm-lab-578631215514
+   s3_bucket_kms_encryption medicare-cspm-lab-578631215514
+   s3_bucket_lifecycle_enabled medicare-cspm-lab-578631215514
+   s3_bucket_no_mfa_delete medicare-cspm-lab-578631215514
+   s3_bucket_object_lock medicare-cspm-lab-578631215514
+   s3_bucket_secure_transport_policy medicare-cspm-lab-578631215514
+   s3_bucket_server_access_logging_enabled medicare-cspm-lab-578631215514
+
+UNCHANGED: 39

@@ -1,0 +1,68 @@
+[1;92m                         _
+ _ __  _ __ _____      _| | ___ _ __
+| '_ \| '__/ _ \ \ /\ / / |/ _ \ '__|
+| |_) | | | (_) \ V  V /| |  __/ |
+| .__/|_|  \___/ \_/\_/ |_|\___|_| CLI - v5.55.0
+|_|
+
+[33mDate: 2026-12-16 17:36:34[0m
+
+
+[1;92m│[0m [1mThis scan is a snapshot 📸. Prowler Cloud gives you the full picture.[0m
+[1;92m│[0m Import this scan's OCSF report or scan continuously, with managed workflows.
+[1;92m│[0m
+[1;92m│[0m [32m✓[0m [1mExploitable Issues[0m - findings chained into attack paths, with the fix.
+[1;92m│[0m [32m✓[0m [1mFindings Triage[0m - history, trends, false positives and accepted risk.
+[1;92m│[0m [32m✓[0m [1mLighthouse AI + MCP[0m - ask, prioritize and remediate from your AI tools.
+[1;92m│[0m [32m✓[0m [1mLive Compliance[0m - 50+ frameworks across providers and accounts.
+[1;92m│[0m [32m✓[0m [1mAlerts & Integrations[0m - Jira, Slack, Security Hub, S3, SSO and RBAC.
+[1;92m│[0m [32m✓[0m [1mScheduled Scans[0m - connect your whole AWS Organization in minutes.
+[1;92m│[0m
+[1;92m│[0m [1;92mStart free at 👉 ]8;;https://cloud.prowler.com/sign-up?utm_source=prowler-cli\cloud.prowler.com]8;;\[0m
+[1;92m│[0m Nothing is uploaded automatically.
+
+[1m-> [1mUsing the AWS credentials below:[0m[0m
+[1m[0m  · AWS-CLI Profile: [33mdefault[0m[1m[0m
+[1m[0m  · AWS Regions: [33mus-east-1[0m[1m[0m
+[1m[0m  · AWS Account: [33mACCOUNT-ID[0m[1m[0m
+[1m[0m  · User Id: [33mAROAYNOI3VGNLTA25C7JC:varshanramasamy.k@atriauniversity.edu.in[0m[1m[0m
+[1m[0m  · Caller Identity ARN: [33marn:aws:sts::ACCOUNT-ID:assumed-role/AWSReservedSSO_ProwlerAudit_ef5ee9a6be6f2c91/varshanramasamy.k@atriauniversity.edu.in[0m[1m[0m
+
+[1m-> [1mUsing the following configuration:[0m[0m
+[1m[0m  · Config File: [33m/home/prowler/prowler/config/config.yaml[0m[1m[0m
+[1m[0m  · Mutelist File: [33m/home/prowler/prowler/config/aws_mutelist.yaml[0m[1m[0m
+[1m[0m  · Scanning unused services and resources: [33mFalse[0m[1m[0m
+
+[1mExecuting 79 checks, please wait...[0m
+-> [32mScan completed![0m |▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉| 79/79 [100%] in 29.3s 
+
+Overview Results:
+╭───────────────────┬───────────────────┬────────────────╮
+│ [31m44.44% (4) Failed[0m │ [32m55.56% (5) Passed[0m │ [38;5;208m0.0% (0) Muted[0m │
+╰───────────────────┴───────────────────┴────────────────╯
+
+Account [33mACCOUNT-ID[0m Scan Results (severity columns are for fails only):
+╭────────────┬───────────┬──────────┬────────────┬────────┬──────────┬───────┬─────────╮
+│ Provider   │ Service   │ Status   │   Critical │   High │   Medium │   Low │   Muted │
+├────────────┼───────────┼──────────┼────────────┼────────┼──────────┼───────┼─────────┤
+│ aws        │ ec2       │ [31mFAIL (4)[0m │          [91m0[0m │      [31m1[0m │        [33m2[0m │     [34m1[0m │       [38;5;208m0[0m │
+╰────────────┴───────────┴──────────┴────────────┴────────┴──────────┴───────┴─────────╯
+[1m* You only see here those services that contains resources.[0m
+
+Detailed results are in:
+ - CSV: /home/prowler/output/prowler-output-ACCOUNT-ID-20261216173634.csv
+ - HTML: /home/prowler/output/prowler-output-ACCOUNT-ID-20261216173634.html
+
+[1;92m│[0m [1mThis scan is a snapshot 📸. Prowler Cloud gives you the full picture.[0m
+[1;92m│[0m Import this scan's OCSF report or scan continuously, with managed workflows.
+[1;92m│[0m
+[1;92m│[0m [32m✓[0m [1mExploitable Issues[0m - findings chained into attack paths, with the fix.
+[1;92m│[0m [32m✓[0m [1mFindings Triage[0m - history, trends, false positives and accepted risk.
+[1;92m│[0m [32m✓[0m [1mLighthouse AI + MCP[0m - ask, prioritize and remediate from your AI tools.
+[1;92m│[0m [32m✓[0m [1mLive Compliance[0m - 50+ frameworks across providers and accounts.
+[1;92m│[0m [32m✓[0m [1mAlerts & Integrations[0m - Jira, Slack, Security Hub, S3, SSO and RBAC.
+[1;92m│[0m [32m✓[0m [1mScheduled Scans[0m - connect your whole AWS Organization in minutes.
+[1;92m│[0m
+[1;92m│[0m [1;92mStart free at 👉 ]8;;https://cloud.prowler.com/sign-up?utm_source=prowler-cli\cloud.prowler.com]8;;\[0m
+[1;92m│[0m Nothing is uploaded automatically.
+

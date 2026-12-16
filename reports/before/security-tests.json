@@ -1,0 +1,43 @@
+{
+  "target": "http://localhost:5001",
+  "date": "2026-11-24T09:56:51.370Z",
+  "functional": true,
+  "results": [
+    {
+      "id": 1,
+      "name": "Missing security headers",
+      "result": "VULNERABLE",
+      "evidence": "Missing: content-security-policy, x-content-type-options, x-frame-options, strict-transport-security; X-Powered-By: Express"
+    },
+    {
+      "id": 2,
+      "name": "Insufficient input validation (mass assignment)",
+      "result": "VULNERABLE",
+      "evidence": "User B sent createdBy = User A -> ACCEPTED (record planted in User A's account) (HTTP 201); invalid date -> HTTP 500"
+    },
+    {
+      "id": 3,
+      "name": "Hardcoded JWT secret",
+      "result": "VULNERABLE",
+      "evidence": "Token forged with the hardcoded secret -> HTTP 200 (attacker reads User A's records without a password)"
+    },
+    {
+      "id": 4,
+      "name": "Broken access control (IDOR)",
+      "result": "VULNERABLE",
+      "evidence": "User B on User A's record -> view 200, edit 200, delete 200"
+    },
+    {
+      "id": 5,
+      "name": "Information disclosure (error details)",
+      "result": "VULNERABLE",
+      "evidence": "HTTP 500: {\"message\":\"Cast to ObjectId failed for value \\\"not-a-valid-id\\\" (type string) at path \\\"_id\\\" for model \\\"Appointment\\\"..."
+    },
+    {
+      "id": 6,
+      "name": "NoSQL injection (login)",
+      "result": "VULNERABLE",
+      "evidence": "email = {\"$regex\": \"^user\"} -> HTTP 200 (logged in as usera.1795514210182@test.local)"
+    }
+  ]
+}

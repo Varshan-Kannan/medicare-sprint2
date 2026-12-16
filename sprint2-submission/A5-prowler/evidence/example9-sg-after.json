@@ -1,0 +1,26 @@
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-0167c81e3b1ed2e56",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-0b0c36cbef7317a5e",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:ACCOUNT-ID:security-group/sg-0167c81e3b1ed2e56",
+            "OwnerId": "ACCOUNT-ID",
+            "GroupName": "medicare-cspm-lab-sg",
+            "Description": "Isolated CSPM classroom lab",
+            "IpPermissions": []
+        }
+    ]
+}
