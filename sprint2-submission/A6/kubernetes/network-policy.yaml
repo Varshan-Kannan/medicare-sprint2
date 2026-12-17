@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restrict-backend
+  namespace: medicare
+spec:
+  podSelector:
+    matchLabels:
+      app: medicare-backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: medicare-frontend
+      ports:
+        - protocol: TCP
+          port: 5001
