@@ -19,3 +19,4 @@ tfplan
 *.tfvars.json
 crash.log
 secrets/
+.DS_Store
