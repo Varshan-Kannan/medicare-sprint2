@@ -46,7 +46,7 @@ jobs:
           docker build -t ems-frontend:${{ github.sha }} ./frontend
       - uses: aquasecurity/setup-trivy@v0.2.6
         with:
-          version: v0.58.2
+          version: v0.69.3
       - run: |
           mkdir -p reports
           status=0
