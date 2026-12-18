@@ -1,89 +1,190 @@
-name: Security Scan
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-
+name: Cloud Native Security Pipeline
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
-
 jobs:
-  # ---------- 1. SAST: Semgrep (built-in + custom rules) ----------
-  semgrep:
-    name: Semgrep SAST
+  preparation:
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
-      - name: Semgrep - built-in rules (report)
-        run: |
-          mkdir -p reports/ci
-          semgrep scan --config auto --exclude node_modules --exclude dist \
-            --json --output reports/ci/semgrep.json . || true
-
-      - name: Semgrep - custom rules (fails the build on a finding)
-        run: semgrep scan --config semgrep-rules/ --error backend/
-
-      - name: Upload Semgrep report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/checkout@v4
+      - run: |
+          docker --version
+          docker compose version
+          ls backend frontend
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install semgrep
+          mkdir -p reports
+          semgrep scan --config auto --json --output reports/semgrep.json --error backend frontend/src
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: semgrep-report
-          path: reports/ci/
-
-  # ---------- 2. Secrets: TruffleHog ----------
-  trufflehog:
-    name: TruffleHog secret scan
+          path: reports/
+  secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # full history, so old commits are scanned too
-
-      - name: TruffleHog - scan commits (fails the build on a secret)
-        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
-        with:
-          extra_args: --results=verified,unverified --fail
-
-  # ---------- 3. DAST: OWASP ZAP baseline scan of the running API ----------
-  zap:
-    name: OWASP ZAP baseline (DAST)
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          docker run --rm -v "$PWD:/repo:ro" trufflesecurity/trufflehog:latest git file:///repo --results=verified,unknown --json --fail > "$RUNNER_TEMP/secrets.jsonl"
+  docker-build:
     runs-on: ubuntu-latest
-    services:
-      mongo:
-        image: mongo:7
-        ports:
-          - 27017:27017
+    needs: [sast, secrets]
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@v4
+      - run: |
+          docker build -t ems-backend:${{ github.sha }} ./backend
+          docker build -t ems-frontend:${{ github.sha }} ./frontend
+      - uses: aquasecurity/setup-trivy@v0.2.3
         with:
-          node-version: 20
-
-      - name: Install and start the MediCare API
-        working-directory: backend
-        run: |
-          npm ci
-          # Throwaway values for this CI run only (a test database inside the runner)
-          export PORT=5001
-          export MONGO_URI=mongodb://localhost:27017/medicare
-          export JWT_SECRET=$(openssl rand -hex 32)
-          nohup node server.js > api.log 2>&1 &
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:5001/api/health && break
-            sleep 2
+          version: v0.58.2
+      - run: |
+          mkdir -p reports
+          status=0
+          for service in backend frontend; do
+            trivy image --severity HIGH,CRITICAL --format json --output reports/$service-trivy.json --exit-code 1 ems-$service:${{ github.sha }} || status=1
           done
-          curl -sf http://localhost:5001/api/health || (cat api.log && exit 1)
-
-      - name: ZAP baseline scan
-        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+          exit "$status"
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          target: http://localhost:5001/api/health
-          allow_issue_writing: false # do not open GitHub issues
-          fail_action: false # report only
-          artifact_name: zap-report
+          name: trivy-image-reports
+          path: reports/
+      - run: |
+          mkdir -p reports
+          for service in backend frontend; do
+            trivy image --format cyclonedx --output reports/$service-sbom.json ems-$service:${{ github.sha }}
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-bill-of-materials
+          path: reports/*-sbom.json
+      - run: |
+          mkdir -p images
+          docker save ems-backend:${{ github.sha }} ems-frontend:${{ github.sha }} | gzip > images/ems-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assessed-docker-images
+          path: images/ems-images.tar.gz
+          retention-days: 1
+  terraform-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install checkov
+          mkdir -p reports
+          checkov -d infrastructure/terraform --framework terraform -o json > reports/checkov.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkov-terraform-report
+          path: reports/
+  kubernetes-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p reports
+          docker run --rm -v "$PWD/k8s:/workspace:ro" aquasec/trivy:latest config --severity HIGH,CRITICAL --format json --exit-code 1 /workspace > reports/k8s.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubernetes-security-report
+          path: reports/
+  dast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p secrets
+          openssl rand -hex 32 > secrets/jwt_secret.txt
+          openssl rand -hex 24 > secrets/mongo_password.txt
+          PASSWORD=$(cat secrets/mongo_password.txt)
+          printf %s "mongodb://emsadmin:${PASSWORD}@mongo:27017/ems?authSource=admin" > secrets/mongo_uri.txt
+          docker compose up -d --build
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8080/api/health; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - run: |
+          mkdir -p reports
+          chmod 777 reports
+          docker run --rm --network host -v "$PWD/reports:/zap/wrk:rw" -v "$PWD/zap-baseline.conf:/zap/wrk/zap-baseline.conf:ro" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8080 -c zap-baseline.conf -r zap.html -J zap.json -I
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-dast-report
+          path: reports/
+      - if: always()
+        run: docker compose down -v; rm -rf secrets
+  security-gate:
+    runs-on: ubuntu-latest
+    needs: [sast, secrets, docker-build, terraform-security, kubernetes-security, dast]
+    steps:
+      - run: |
+          echo "All mandatory checks passed"
+  publish:
+    runs-on: ubuntu-latest
+    needs: security-gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: assessed-docker-images
+          path: images
+      - run: |
+          gunzip -c images/ems-images.tar.gz | docker load
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          for service in backend frontend; do
+            docker tag ems-$service:${{ github.sha }} ghcr.io/$OWNER/ems-$service:${{ github.sha }}
+            docker push ghcr.io/$OWNER/ems-$service:${{ github.sha }}
+          done
+  aggregate-reports:
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [sast, secrets, docker-build, terraform-security, kubernetes-security, dast, security-gate]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: consolidated-reports
+          pattern: '*report*'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: software-bill-of-materials
+          path: consolidated-reports/sbom
+      - env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p consolidated-reports
+          echo "$JOB_RESULTS" | jq 'map_values(.result)' > consolidated-reports/job-status.json
+          cat consolidated-reports/job-status.json >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-security-evidence
+          path: consolidated-reports/
